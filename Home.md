@@ -26,7 +26,7 @@ For example, if you want to add some behavior, such as printing "Foo"
 after `viewDidLoad` in any instance of type of `UIViewController` without
 subclassing, you can write following code:
 
-First, you need to define the "aspect" to be "manipulated" with.
+First, you need to define the "aspect".
 
 MyViewControllerAspect.h
 
@@ -61,8 +61,8 @@ MyViewController.m
 @end
 ```
 
-Last, you need to graft the implementation defined by the "aspect" from
-the previously defined class to another.
+Last, you need to graft the implementations defined by the "aspect" from
+the previously defined class to an object.
 
 Objective-C
 
@@ -109,4 +109,5 @@ ObjCRemoveAllGraftedImplementations(from: viewController)
 ## Known Issues
 
 - The process goes into an infinite loop when removing KVO observer
-  unbalancedly.
+  unbalancedly from an object and that object is grafted with some
+  implementations.
